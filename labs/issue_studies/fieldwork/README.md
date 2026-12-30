@@ -2,6 +2,8 @@
 
 Independent Python models for practice. Four issues carried the exact label `good first issue`, and the Kolibri issue carried `help wanted`. On 30 December 2026 each had related PRs, so these exercises are neither upstream patches nor claims of availability.
 
+[Read the six-page report](issue-studies.pdf) for examples, fixes and test results.
+
 ## Run the checks
 
 From the repository root, use Python 3.10+ with the IANA time-zone database installed. On Windows, install the Python `tzdata` package if the system does not provide it.

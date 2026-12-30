@@ -34,6 +34,10 @@ The optional `--inspect` mode makes two requests: issue metadata and the first 1
 
 Run the example above and compare the results with the [issue timeline](https://github.com/sugarlabs/musicblocks/issues/12062). Why might a PR reference appear even when the issue has no comments? Try adding a test where a PR mentions the issue in plain text but no timeline event is returned. Compare your answer with the [Music Blocks example](notes/projects.md#checking-for-duplicate-work).
 
+## Five issue studies
+
+[Independent issue exercises](labs/issue_studies/fieldwork/README.md) demonstrate bug fixes, tests and features on synthetic inputs for five organisations. [Read the report](labs/issue_studies/fieldwork/issue-studies.pdf) or [check the local verification record](labs/VERIFICATION.md). No upstream submissions.
+
 ## GSoC 2026 proposal archive study
 
 I compared the [archive's verifiable metadata](notes/gsoc-2026-archive-patterns.md) across 48 PDFs, and built an original [research-only outline](templates/proposal-outline.md) plus an [offline checker](proposal_check.py) with [10 tests](tests/test_proposal_check.py). The original notes are metadata-only. The later [archive labs](labs/README.md) use the extracted proposal contents. Read the [individual prototype PDFs](labs/REPORTS.md) or see the [coverage tracker](labs/COVERAGE.md) for 39 independent prototypes and one documentation-only entry, or the [issue review](labs/ISSUES.md) for local investigations. None is a completed upstream project.

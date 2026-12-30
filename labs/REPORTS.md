@@ -1,12 +1,14 @@
 # Prototype reports
 
-These AI-assisted learning exercises are independent of the 2026 applicants. Each report shows the local implementation, its limits, an example run and the tests. The original proposals are credited separately in the project READMEs.
+These AI-assisted learning exercises are independent of the 2026 applicants. Each five-page report covers the problem, architecture, worked example, test results and limits. The original proposals are credited separately in the project READMEs.
+
+[Five issue studies (PDF)](issue_studies/fieldwork/issue-studies.pdf) · [Verification record](VERIFICATION.md)
 
 [Coverage and sources](COVERAGE.md) · [Beginner issue investigations](ISSUES.md) · [Run the examples](README.md)
 
 | ID | Organisation | Exercise | Report | Tests passed |
 |---|---|---|---|---:|
-| 01 | AOSSIE | [Curve auction](aossie/01-auction/README.md) | [Prototype PDF](aossie/01-auction/prototype.pdf) | 2 |
+| 01 | AOSSIE | [Curve auction](aossie/01-auction/README.md) | [Prototype PDF](aossie/01-auction/prototype.pdf) | 7 |
 | 02 | AnkiDroid | [Deck picker](ankidroid/02-deck-tree/README.md) | [Prototype PDF](ankidroid/02-deck-tree/prototype.pdf) | 2 |
 | 03 | C2SI | [Debugger UI](c2si/03-session-stream/README.md) | [Prototype PDF](c2si/03-session-stream/prototype.pdf) | 2 |
 | 04 | CDLI | [CDLI research tools](cdli/04-artifact-search/README.md) | [Prototype PDF](cdli/04-artifact-search/prototype.pdf) | 2 |
