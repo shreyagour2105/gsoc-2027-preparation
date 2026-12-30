@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue theme preview</title>
+<style>
+:root {color-scheme:light;--surface:#fff;--ink:#1b293f;--accent:#1657a8}
+:root[data-mode="dark"] {color-scheme:dark;--surface:#141d27;--ink:#f3f7ff;--accent:#9bd1ff}
+body {margin:4rem auto;max-width:44rem;padding:0 1rem;font:1rem/1.6 system-ui;background:var(--surface);color:var(--ink)}
+select,input {font:inherit;padding:.45rem;background:var(--surface);color:var(--ink);border:1px solid var(--ink)}
+header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+article {border-block:1px solid;padding-block:1rem}
+a {color:var(--accent)}
+:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<header><h1>Issue preview</h1><label>Theme <select id="mode"><option>system</option><option>light</option><option>dark</option></select></label></header>
+<article><h2>Search field loses focus</h2><label>Try the input <input type="search"></label><p>Use Tab to check the focus outline in each theme.</p></article>
+<script>
+const picker = document.querySelector('#mode');
+const system = matchMedia('(prefers-color-scheme: dark)');
+try {
+  const stored = localStorage.getItem('preview-mode');
+  if (['light','dark','system'].includes(stored)) picker.value = stored;
+} catch {}
+function apply() {
+  document.documentElement.dataset.mode = picker.value === 'system'
+    ? (system.matches ? 'dark' : 'light') : picker.value;
+}
+picker.addEventListener('change', () => {
+  try { localStorage.setItem('preview-mode', picker.value); } catch {}
+  apply();
+});
+system.addEventListener('change', apply);
+apply();
+</script>
+</body></html>
