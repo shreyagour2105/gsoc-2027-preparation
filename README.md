@@ -4,6 +4,8 @@ A personal study project about finding a useful first open-source contribution. 
 
 This is independent preparation, not an official GSoC project, a proposal, or a record of upstream contributions. The notes and Python exercise were prepared with AI assistance.
 
+Read the [local verification report](notes/verification.md) for pinned revisions, test results, and examples of issues to avoid duplicating.
+
 ## Try the issue finder
 
 Use Python 3.10 or later. No packages or GitHub credentials are required.
