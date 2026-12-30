@@ -1,5 +1,7 @@
 # Beginner issue review
 
+[Five additional issue studies](issue_studies/fieldwork/README.md) document labels, related PRs, local fixes, tests and features. None was claimed or submitted.
+
 The 30 December 2026 search used open issues with the exact label `good first issue` and no assignee, taking up to three results per repository. The table lists one lead per matching repository. It is not a claim that an issue is still available. Check assignment, discussions, linked PRs, contributor rules and AI policies again before any upstream work. No issue was claimed or submitted.
 
 | Repository | Lead | Local outcome |

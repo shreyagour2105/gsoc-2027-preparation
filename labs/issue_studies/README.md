@@ -9,6 +9,8 @@ These are independent, AI-assisted exercises with synthetic inputs. They are not
 | [Screen bounds](layout/layout.py) | Insets reduce the usable screen area; reject impossible rectangles. | No Android runtime, platform migration or release check. |
 | [Program navigation](navigation/navigation.py) | A known program redirects to its detail view; unknown keys fall back to a collection. | Fictional routes, no server authorization or changes to Nest. |
 
+[Five issue-based exercises](fieldwork/README.md) cover Sugar Labs, FOSSASIA, OWASP, OpenWISP and Learning Equality. They add 20 regression and feature tests.
+
 ## Reproducing the Eventyay observation
 
 The [pinned middleware](https://github.com/fossasia/eventyay/blob/f3b8fceeb5fffa69d72b9bb7af550c4b09ee3a8a/app/eventyay/base/middleware.py#L178) was imported in a disposable Django test environment. Of five checks, these four failed:
