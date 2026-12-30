@@ -4,7 +4,7 @@
 
 **Requested:** Repair GitLab cloud and self-hosted flows and add Bitbucket Cloud and Gitea activity, authentication and report filters.
 
-**Here:** Normalize provider-specific IDs, deduplicate and filter repositories.
+**Here:** Normalize provider-specific IDs, filter repositories and count unique activity by provider and type.
 
 **Not covered:** No live APIs, tokens, remote pagination or private data.
 
@@ -14,9 +14,24 @@
 
 ```sh
 python3 labs/run.py 09
+python3 labs/run.py 09 --summary
 python3 labs/fossasia/09-scm-reports/test_project.py
 ```
 
 Use a local JSON file as the second argument to the runner. See [EXAMPLE](project.py) for its shape and [tests](test_project.py) for edge cases.
 
 See the [issue review](../../ISSUES.md) for the distinction between local examples and upstream work.
+
+### Try a filtered report
+
+Save the following as `sample.json`:
+
+```json
+{"repos":["app"],"items":[
+  {"provider":"gitea","repo":"app","kind":"commit","hash":"c1"},
+  {"provider":"gitea","repo":"app","kind":"commit","hash":"c1"},
+  {"provider":"gitea","repo":"other","kind":"commit","hash":"c2"}
+]}
+```
+
+Run `python3 labs/run.py 09 sample.json --summary`. The result is `{"gitea":{"commit":1}}`: the duplicate counts once and the other repository is excluded. Omit `repos` to include all repositories; an empty list selects none.

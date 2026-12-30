@@ -104,3 +104,23 @@ The live finder returned 24 unassigned links from five small samples. A second p
 ## Deciding what to do next
 
 Prioritise Eventyay for Python and Music Blocks for CI experience. Treat Precogly, OpenWISP and Kolibri as alternatives. This is a learning priority, not a forecast about acceptance. The [Google timeline](https://developers.google.com/open-source/gsoc/timeline) lists the organisation announcement on 18 February 2027. Recheck project availability and requirements then. A project idea is not an acceptance notice.
+
+## Follow-up snapshot checks · 30 December 2026
+
+These are focused reruns on the same source archives, not full CI runs. No changes were submitted upstream.
+
+| Snapshot | Focused result | Scope |
+|---|---|---|
+| Eventyay | 41 passed | Video embed tests with a disposable PostgreSQL instance and pg_trgm. A separate five-case middleware check reproduced four failures. See the [independent study](../labs/issue_studies/README.md). |
+| Precogly | 2 passed | Countermeasure listing and description matching, not validation of all six routes in #266. |
+| Kolibri | 41 passed | Job tests. The separate SELECTED-state issue has [PR #16440](https://github.com/learningequality/kolibri/pull/16440). |
+| OpenWISP | 9 passed | Connection consumer tests with `TESTING=1`, a fresh local Redis instance on the test's hardcoded loopback port and a 30-second pytest timeout. |
+| Music Blocks | 2 failing assertions reproduced | Both nested-arpeggio tests expected `inDuplicate` to be true and got undefined. The Jest process later exhausted heap memory; this was not a successful rerun. [PR #12063](https://github.com/sugarlabs/musicblocks/pull/12063) already addresses the tests. |
+
+The earlier OpenWISP Redis run finished with 17 passed and one connection failure. A subsequent connection-only run with a local Redis server but without `TESTING=1` timed out in two WebSocket cases even after increasing the pytest timeout. The test settings enable eager Celery execution in testing mode. The nine passing tests do not supersede the larger run.
+
+For OpenWISP, use a disposable local Redis service, not a live datastore. From the test checkout with the development environment active:
+
+```sh
+TESTING=1 python -m pytest -q openwisp_controller/connection/tests/pytest.py --tb=short --timeout=30
+```

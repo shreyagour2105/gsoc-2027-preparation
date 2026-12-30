@@ -11,6 +11,10 @@ class TestLab(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(dict(EXAMPLE, noise=[[0]]))
 
+    def test_fractional_steps(self):
+        with self.assertRaises(ValueError):
+            run(dict(EXAMPLE, steps=1.5))
+
 
 if __name__ == "__main__":
     unittest.main()

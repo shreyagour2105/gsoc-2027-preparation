@@ -1,5 +1,5 @@
 from html.parser import HTMLParser
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 EXAMPLE = {
     "articles": [
@@ -30,6 +30,17 @@ class Media(HTMLParser):
             self.media = None
 
 
+def media_url(base, source):
+    try:
+        url = urljoin(base, source)
+        parts = urlsplit(url)
+        if parts.scheme in {"https", "http"} and parts.hostname:
+            return url
+    except ValueError:
+        return None
+    return None
+
+
 def stream(articles):
     for article in articles:
         parser = Media()
@@ -38,7 +49,9 @@ def stream(articles):
         yield {
             "article": article["url"],
             "media": list(
-                dict.fromkeys(urljoin(article["url"], s) for s in parser.sources)
+                dict.fromkeys(
+                    url for s in parser.sources if (url := media_url(article["url"], s))
+                )
             ),
         }
 

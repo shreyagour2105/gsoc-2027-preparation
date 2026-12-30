@@ -31,6 +31,16 @@ def run(data):
     return list(output.values())
 
 
+def summarize(data):
+    """Count distinct activities after applying the same filters as the report."""
+    summary = {}
+    for row in run(data):
+        counts = summary.setdefault(row["provider"], {})
+        kind = row["kind"]
+        counts[kind] = counts.get(kind, 0) + 1
+    return summary
+
+
 if __name__ == "__main__":
     import json
 

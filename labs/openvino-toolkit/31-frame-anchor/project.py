@@ -8,6 +8,7 @@ def run(data):
     if (
         not anchor
         or any(len(frame) != len(anchor) for frame in frames)
+        or type(steps) is not int
         or not 0 <= steps <= 100
     ):
         raise ValueError("incompatible shape or steps")

@@ -15,6 +15,10 @@ class TestLab(unittest.TestCase):
     def test_duplicate(self):
         self.assertEqual(run(dict(EXAMPLE, students=["A", "A"]))["assigned"], ["A"])
 
+    def test_boolean_capacity(self):
+        with self.assertRaises(ValueError):
+            run(dict(EXAMPLE, capacity=True))
+
 
 if __name__ == "__main__":
     unittest.main()

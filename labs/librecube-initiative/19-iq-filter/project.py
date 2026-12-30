@@ -6,7 +6,7 @@ EXAMPLE = {"samples": [[1, 0], [0, 1], [-1, 0], [0, -1]], "taps": 2}
 
 def run(data):
     window = data["taps"]
-    if not isinstance(window, int) or window < 1:
+    if type(window) is not int or window < 1:
         raise ValueError("invalid window")
     iq = [complex(*pair) for pair in data["samples"]]
     filtered = [sum(iq[i - window : i]) / window for i in range(window, len(iq) + 1)]

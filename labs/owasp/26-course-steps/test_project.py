@@ -11,6 +11,10 @@ class TestLab(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(dict(EXAMPLE, attempts=[[1, True]]))
 
+    def test_reject_truthy_text(self):
+        with self.assertRaises(ValueError):
+            run(dict(EXAMPLE, attempts=[[0, "false"]]))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -39,6 +39,17 @@ class TestLab(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run(dict(EXAMPLE, **bad))
 
+    def test_response_order(self):
+        records = [{"_time": 3, "_value": 30}, {"_time": 2, "_value": 20}]
+        self.assertEqual(
+            run(dict(EXAMPLE, response=records))["samples"], [(2, 20), (3, 30)]
+        )
+
+    def test_response_duplicates(self):
+        records = [{"_time": 3, "_value": 30}, {"_time": 3, "_value": 10}]
+        with self.assertRaises(ValueError):
+            run(dict(EXAMPLE, response=records))
+
 
 if __name__ == "__main__":
     unittest.main()

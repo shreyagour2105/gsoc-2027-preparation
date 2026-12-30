@@ -9,11 +9,13 @@ Python 3.10+ with the standard library is sufficient. Use small trusted syntheti
 ```sh
 python3 labs/run.py list
 python3 labs/run.py 09
+python3 labs/run.py 09 --summary
+python3 labs/run.py examples
 python3 labs/run.py 40
 python3 labs/run.py test
 ```
 
-To edit a fixture, copy the `EXAMPLE` dictionary from its `project.py` into JSON and run `python3 labs/run.py 09 sample.json`. Each folder also runs independently through `python3 project.py` and `python3 test_project.py`. IDs are local, not GSoC project numbers. ID 06 has notes only.
+To edit a fixture, copy the `EXAMPLE` dictionary from its `project.py` into JSON and run `python3 labs/run.py 09 sample.json`. Each folder also runs independently through `python3 project.py` and `python3 test_project.py`. IDs are local, not GSoC project numbers. ID 06 has notes only. The examples command checks the catalog and JSON output. The test command runs each suite in an isolated process, including the four [issue studies](issue_studies/README.md).
 
 ## Additional checks
 
@@ -33,4 +35,4 @@ The [catalog](catalog.json) records each source, checksum, scope and reference. 
 
 ## Verification
 
-On 30 December 2026, Python 3.12 ran 82 tests. Node 24 ran four tests, the C executable passed its assertions and Go 1.24.4 passed unit and fuzz checks. A separate jsdom check exercised theme switching and persistence. These results cover the labs only.
+On 30 December 2026, Python 3.12 passed 106 tests (96 prototype tests and 10 issue-study tests) in 43 suites. All 39 examples ran. Node 24 passed five tests, the C executable passed its assertions and Go 1.24.4 passed unit and fuzz checks. A separate jsdom check exercised theme switching and persistence. These results cover the labs only. See the [separate upstream snapshot checks](../notes/verification.md).

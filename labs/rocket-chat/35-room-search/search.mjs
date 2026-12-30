@@ -19,6 +19,11 @@ export class Search {
 
   async search(query, fetchMessages) {
     if (!this.#context) throw new Error('Select a host and room first');
+    if (!query.trim()) {
+      this.#pending = null;
+      this.#rows = [];
+      return true;
+    }
     const ticket = ++this.#ticket;
     this.#pending = ticket;
     try {

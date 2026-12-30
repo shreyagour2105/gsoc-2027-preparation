@@ -64,6 +64,8 @@ def run(data):
             for name, time, value in data["records"]
             if name == device and start <= time < stop
         )
+    if len({t for t, _ in samples}) != len(samples):
+        raise ValueError("duplicate timestamp for the same device")
     return {
         "query": plan,
         "samples": samples,

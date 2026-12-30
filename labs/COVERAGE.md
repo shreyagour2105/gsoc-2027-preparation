@@ -14,7 +14,7 @@ Read the project links for requirements, source PDFs, repository references, lic
 | 06 | DeepChem | [DeepChem](deepchem/06-scope/README.md) | Documentation only | Documentation only. |
 | 07 | Django Software Foundation | [Issue tracker themes](django-software-foundation/07-theme/README.md) | Prototype | Theme resolver and CSS variables for two palettes. |
 | 08 | FLARE | [FLOSS rendering](flare/08-tag-viewer/README.md) | Prototype | Display rules for pre-tagged synthetic strings, with hide taking precedence over highlight. |
-| 09 | FOSSASIA | [SCM adapters](fossasia/09-scm-reports/README.md) | Prototype | Normalize provider-specific IDs, deduplicate and filter repositories. |
+| 09 | FOSSASIA | [SCM adapters](fossasia/09-scm-reports/README.md) | Prototype | Normalize provider-specific IDs, filter repositories and count unique activity by provider and type. |
 | 10 | GA4GH | [Evidence checks](ga4gh/10-evidence-filter/README.md) | Prototype | Source allow-list and word-overlap check on fictional workshop notices. |
 | 11 | GNU Octave | [ANOVA object](gnu-octave/11-anova/README.md) | Prototype | One-way group means, degrees of freedom, sums of squares and F statistic. |
 | 12 | Haskell | [Dependency navigation](haskell/12-definition-index/README.md) | Prototype | Package-qualified symbol index and read-only location records. |

@@ -24,3 +24,16 @@ test('newer search wins even inside one room', async () => {
   assert.deepEqual(await Promise.all([early, latest]), [false, true]);
   assert.deepEqual(search.results, ['latest']);
 });
+
+test('empty query clears immediately and cancels an old result', async () => {
+  const search = new Search();
+  search.switchTo('alpha', 'one');
+  await search.search('cat', async () => ['first']);
+  const deferred = Promise.withResolvers();
+  const old = search.search('dog', () => deferred.promise);
+  await search.search('  ', () => assert.fail('blank queries cannot perform a fetch'));
+  assert.deepEqual(search.results, []);
+  deferred.resolve(['stale']);
+  assert.equal(await old, false);
+  assert.deepEqual(search.results, []);
+});

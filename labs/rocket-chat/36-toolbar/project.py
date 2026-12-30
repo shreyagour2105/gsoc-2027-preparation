@@ -8,7 +8,7 @@ EXAMPLE = {
 
 
 def run(data):
-    if data["version"] != 1 or data["limit"] < 0:
+    if data["version"] != 1 or type(data["limit"]) is not int or data["limit"] < 0:
         raise ValueError("unsupported settings")
     available = set(data["actions"])
     pinned = [key for key in dict.fromkeys(data["pinned"]) if key in available]

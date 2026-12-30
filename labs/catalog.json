@@ -121,7 +121,7 @@
     "sha256": "b24e34715c451b763926b53b23e9eb6ea5f2ceb24bfde21260d42901738a6006",
     "status": "Prototype",
     "requested": "Repair GitLab cloud and self-hosted flows and add Bitbucket Cloud and Gitea activity, authentication and report filters.",
-    "implemented": "Normalize provider-specific IDs, deduplicate and filter repositories.",
+    "implemented": "Normalize provider-specific IDs, filter repositories and count unique activity by provider and type.",
     "not_covered": "No live APIs, tokens, remote pagination or private data.",
     "reference": "[fossasia/scrum_helper](https://github.com/fossasia/scrum_helper) (repository; LGPL-2.1)"
   },

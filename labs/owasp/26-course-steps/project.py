@@ -9,7 +9,12 @@ def run(data):
     done = 0
     retries = 0
     for index, success in data["attempts"]:
-        if index != done or done >= len(steps):
+        if (
+            type(index) is not int
+            or type(success) is not bool
+            or index != done
+            or done >= len(steps)
+        ):
             raise ValueError("complete steps in sequence")
         if success:
             done += 1
