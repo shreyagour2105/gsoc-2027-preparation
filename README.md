@@ -15,14 +15,19 @@ python3 -m unittest discover -s tests -v
 # Inspect one public repository (requires internet access)
 python3 triage.py fossasia/eventyay
 
+# Check the discussion count and linked PRs for a specific issue
+python3 triage.py sugarlabs/musicblocks --inspect 12062
+
 # Or sample all five repositories
 python3 triage.py
 ```
 
-The script requests the first 25 recently updated open items per repository. GitHub's [issues endpoint](https://docs.github.com/en/rest/issues/issues#list-repository-issues) includes pull requests, so the script excludes those and skips issues with assignees or missing assignment information. It prints links only. It doesn't save snapshots, post comments, or claim issues.
+The script requests the first 25 recently updated open items per repository. GitHub's [issues endpoint](https://docs.github.com/en/rest/issues/issues#list-repository-issues) includes pull requests, so the script excludes those and skips issues with assignees or missing assignment information. The default mode prints links only. It doesn't save snapshots, post comments, or claim issues.
 
 **A link is a starting point, not an invitation to contribute.** Read the discussion, check linked and competing PRs, and follow the project's contribution rules before starting. A zero count only describes this sample. If a request fails, the script reports the error, continues with the other repositories and exits with status 1.
 
+The optional `--inspect` mode makes two requests: issue metadata and the first 100 timeline events. It shows assignment, the comment count and same-repository PR cross-references. It does not read comment text, determine whether those PRs are still open, or find every competing change. Check the issue and search for the affected code before taking action. GitHub may rate-limit unauthenticated requests.
+
 ## Learning exercise
 
-In `tests/test_triage.py`, add a case for an unassigned issue that has a linked PR in the discussion. Explain why the list endpoint alone cannot establish whether that work is already underway. Compare your answer with the [Music Blocks example](notes/projects.md#checking-for-duplicate-work).
+Run the example above and compare the results with the [issue timeline](https://github.com/sugarlabs/musicblocks/issues/12062). Why might a PR reference appear even when the issue has no comments? Try adding a test where a PR mentions the issue in plain text but no timeline event is returned. Compare your answer with the [Music Blocks example](notes/projects.md#checking-for-duplicate-work).
