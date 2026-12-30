@@ -36,7 +36,7 @@ Run the example above and compare the results with the [issue timeline](https://
 
 ## GSoC 2026 proposal archive study
 
-I compared the [archive's verifiable metadata](notes/gsoc-2026-archive-patterns.md) across 48 PDFs, and built an original [research-only outline](templates/proposal-outline.md) plus an [offline checker](proposal_check.py) with [10 tests](tests/test_proposal_check.py). The original notes are metadata-only. The later [archive labs](labs/README.md) use the extracted proposal contents. See the [coverage tracker](labs/COVERAGE.md) for 39 independent prototypes and one documentation-only entry, or the [issue review](labs/ISSUES.md) for local investigations. None is a completed upstream project.
+I compared the [archive's verifiable metadata](notes/gsoc-2026-archive-patterns.md) across 48 PDFs, and built an original [research-only outline](templates/proposal-outline.md) plus an [offline checker](proposal_check.py) with [10 tests](tests/test_proposal_check.py). The original notes are metadata-only. The later [archive labs](labs/README.md) use the extracted proposal contents. Read the [individual prototype PDFs](labs/REPORTS.md) or see the [coverage tracker](labs/COVERAGE.md) for 39 independent prototypes and one documentation-only entry, or the [issue review](labs/ISSUES.md) for local investigations. None is a completed upstream project.
 
 ```sh
 python3 -m unittest discover -s tests -v

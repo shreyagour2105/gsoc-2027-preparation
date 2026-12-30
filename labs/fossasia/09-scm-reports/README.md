@@ -1,6 +1,6 @@
 # FOSSASIA — SCM adapters
 
-**Prototype** · [Proposal PDF](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/FOSSASIA/Accepted/Cross-Platform%20SCM%20Support%20for%20Scrum%20Helper_mateeb-haider.pdf) (3 pages)
+**Prototype** · [Prototype PDF](prototype.pdf)
 
 **Requested:** Repair GitLab cloud and self-hosted flows and add Bitbucket Cloud and Gitea activity, authentication and report filters.
 
@@ -35,3 +35,7 @@ Save the following as `sample.json`:
 ```
 
 Run `python3 labs/run.py 09 sample.json --summary`. The result is `{"gitea":{"commit":1}}`: the duplicate counts once and the other repository is excluded. Omit `repos` to include all repositories; an empty list selects none.
+
+## Source credit
+
+The [2026 proposal (external reference)](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/FOSSASIA/Accepted/Cross-Platform%20SCM%20Support%20for%20Scrum%20Helper_mateeb-haider.pdf) is the original applicant’s work, not this learning exercise. The linked source is not bundled here.

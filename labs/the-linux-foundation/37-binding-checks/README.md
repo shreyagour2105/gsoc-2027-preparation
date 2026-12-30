@@ -1,6 +1,6 @@
 # The Linux Foundation — Binding tests
 
-**Prototype** · [Proposal PDF](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/The%20Linux%20Foundation/Accepted/Proposal-GSoC-2026.pdf) (8 pages)
+**Prototype** · [Prototype PDF](prototype.pdf)
 
 **Requested:** Expand Go CPython binding tests, native fuzzing, platform coverage and CI.
 
@@ -20,3 +20,7 @@ python3 labs/the-linux-foundation/37-binding-checks/test_project.py
 Use a local JSON file as the second argument to the runner. See [EXAMPLE](project.py) for its shape and [tests](test_project.py) for edge cases.
 
 Additional commands are in the [lab guide](../../README.md).
+
+## Source credit
+
+The [2026 proposal (external reference)](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/The%20Linux%20Foundation/Accepted/Proposal-GSoC-2026.pdf) is the original applicant’s work, not this learning exercise. The linked source is not bundled here.

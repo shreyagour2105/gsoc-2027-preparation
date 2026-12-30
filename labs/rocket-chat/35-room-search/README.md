@@ -1,6 +1,6 @@
 # Rocket.chat — Embedded search
 
-**Prototype** · [Proposal PDF](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/Rocket.chat/Accepted/RC%20-%20Embedded%20Chat%202026%20Proposal%20-%20Aryan%20Verma.pdf) (28 pages)
+**Prototype** · [Prototype PDF](prototype.pdf)
 
 **Requested:** Modernize EmbeddedChat APIs, migrate DDP and add federation, adapter support and accessibility improvements.
 
@@ -24,3 +24,7 @@ See the [issue review](../../ISSUES.md) for the distinction between local exampl
 See the [React reproduction](REPRODUCTION.md) and run the [JavaScript tests](search.test.mjs).
 
 Additional commands are in the [lab guide](../../README.md).
+
+## Source credit
+
+The [2026 proposal (external reference)](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/Rocket.chat/Accepted/RC%20-%20Embedded%20Chat%202026%20Proposal%20-%20Aryan%20Verma.pdf) is the original applicant’s work, not this learning exercise. The linked source is not bundled here.

@@ -2,7 +2,7 @@
 
 40 accepted-labelled proposals · 33 organisations · 39 prototypes · 1 documentation-only entry · 0 complete upstream implementations.
 
-Read the project links for requirements, source PDFs, repository references, license notes and limitations. The [machine-readable catalog](catalog.json) also records SHA-256 hashes and page counts.
+[Individual PDF reports](REPORTS.md) show the tested examples. Read the project links for requirements, source PDFs, repository references, license notes and limitations. The [machine-readable catalog](catalog.json) also records SHA-256 hashes and page counts.
 
 | ID | Organisation | Project | Status | Implemented scope |
 |---|---|---|---|---|

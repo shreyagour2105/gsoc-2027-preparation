@@ -1,6 +1,6 @@
 # OpenWISP — Monitoring backends
 
-**Prototype** · [Proposal PDF](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/OpenWISP/accepted/OpenWISP_GSOC_Pushpit_proposal_final%20%287%29.pdf) (23 pages)
+**Prototype** · [Prototype PDF](prototype.pdf)
 
 **Requested:** Add InfluxDB 2 and Elasticsearch clients with runtime switching, query parity across 19 charts, CI and deployment support.
 
@@ -22,3 +22,7 @@ Use a local JSON file as the second argument to the runner. See [EXAMPLE](projec
 See the [issue review](../../ISSUES.md) for the distinction between local examples and upstream work.
 
 The [dashboard sample](dashboard.py) is separate from the query adapter. It generates inputs from a local field schema; it is not a Django REST Framework fix.
+
+## Source credit
+
+The [2026 proposal (external reference)](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/OpenWISP/accepted/OpenWISP_GSOC_Pushpit_proposal_final%20%287%29.pdf) is the original applicant’s work, not this learning exercise. The linked source is not bundled here.

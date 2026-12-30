@@ -1,6 +1,6 @@
 # JSON Schema — Annotation reports
 
-**Prototype** · [Proposal PDF](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/JSON%20Schema/Accepted/Add%20Support%20for%20Reporting%20on%20the%20Annotation%20Test%20Suite_VIDIT45AGARWAL.pdf) (29 pages)
+**Prototype** · [Prototype PDF](prototype.pdf)
 
 **Requested:** Collect annotation test outcomes by draft and present compatibility results through Bowtie’s reporting interface.
 
@@ -20,3 +20,7 @@ python3 labs/json-schema/14-annotation-report/test_project.py
 Use a local JSON file as the second argument to the runner. See [EXAMPLE](project.py) for its shape and [tests](test_project.py) for edge cases.
 
 See the [issue review](../../ISSUES.md) for the distinction between local examples and upstream work.
+
+## Source credit
+
+The [2026 proposal (external reference)](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/JSON%20Schema/Accepted/Add%20Support%20for%20Reporting%20on%20the%20Annotation%20Test%20Suite_VIDIT45AGARWAL.pdf) is the original applicant’s work, not this learning exercise. The linked source is not bundled here.

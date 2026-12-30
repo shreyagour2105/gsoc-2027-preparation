@@ -1,6 +1,6 @@
 # GSoC 2026 archive labs
 
-Independent, AI-assisted learning exercises for GSoC 2027 preparation. These are not applications, upstream contributions or replicas of accepted projects. The [coverage tracker](COVERAGE.md) maps each source to a narrowly scoped exercise and its gaps. [Issue review](ISSUES.md) is separate.
+Independent, AI-assisted learning exercises for GSoC 2027 preparation. These are not applications, upstream contributions or replicas of accepted projects. [Download individual prototype reports](REPORTS.md). The [coverage tracker](COVERAGE.md) maps each source to a narrowly scoped exercise and its gaps. [Issue review](ISSUES.md) is separate.
 
 ## Run offline from the repository root
 

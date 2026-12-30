@@ -1,6 +1,6 @@
 # OpenStreetMap — Place categories
 
-**Prototype** · [Proposal PDF](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/OpenStreetMap/Accepted/category%29support_nominatim_rupam-golui.pdf) (20 pages)
+**Prototype** · [Prototype PDF](prototype.pdf)
 
 **Requested:** Represent multi-tagged objects once, support category-based search and migrate Nominatim indexing.
 
@@ -18,3 +18,7 @@ python3 labs/openstreetmap/30-place-categories/test_project.py
 ```
 
 Use a local JSON file as the second argument to the runner. See [EXAMPLE](project.py) for its shape and [tests](test_project.py) for edge cases.
+
+## Source credit
+
+The [2026 proposal (external reference)](https://github.com/satwiksps/GSoC_archive_2026/blob/5e6a08818a7ff4dfbf9215e86683b5a6a64c676f/OpenStreetMap/Accepted/category%29support_nominatim_rupam-golui.pdf) is the original applicant’s work, not this learning exercise. The linked source is not bundled here.
