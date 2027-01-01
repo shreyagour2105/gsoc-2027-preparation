@@ -1,0 +1,4 @@
+Django 6.0.11 SQLite; isolated functions only
+Answer checks, original: 8 /12; failures: [(False, "Decimal('0')", [], []), (False, 'False', [], []), (True, "Decimal('0')", [], []), (True, 'False', [], [])]
+Answer checks, revised: 12 /12; failures: []
+Counts 0/1/2, ordered <= then <, old: [[True, False, False], [True, False, False]] new: [[True, True, False], [True, False, False]]

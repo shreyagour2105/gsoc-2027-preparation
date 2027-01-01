@@ -1,6 +1,6 @@
 # Music Blocks · GSoC 2027 review pack
 
-**Working notes, not a submission.** No upstream PR or issue comment was sent. These are independently reviewable changes on a personal fork. The two new review commits are deliberately unsigned. Do not treat a fork branch as an accepted contribution.
+**Historical baseline.** See the [latest review pack](../follow-up/README.md) for the open PRs, follow-ups and current evidence. These older results refer to the original fork snapshots only. A fork branch is not an accepted contribution.
 
 [Maintenance draft](maintenance.md) · [Visualizer draft](visualizer.md) · [Policy checks](policies.md) · [Personal review and PR notes](review-checklist.md)
 
@@ -40,8 +40,8 @@ npm install --prefix "$tmpdir" playwright-core@1.51.1
 "$tmpdir/node_modules/.bin/playwright-core" install chromium
 NODE_PATH="$tmpdir/node_modules" node review/evidence/check.cjs /path/to/musicblocks
 node --test review/visualizer/lanes.test.mjs
-python3 proposal_check.py review/maintenance.md
-python3 proposal_check.py review/visualizer.md
+python3 follow-up/proposal_check.py review/maintenance.md
+python3 follow-up/proposal_check.py review/visualizer.md
 ```
 
 The component checker deliberately exits nonzero on the unpatched base. The isolated visualizer model passed five Node tests. Both drafts passed the ten-heading check and each schedule sums to 150 hours. The checker does not assess application quality or eligibility.

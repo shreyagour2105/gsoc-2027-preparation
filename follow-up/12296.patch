@@ -1,0 +1,12 @@
+diff --git a/js/__tests__/SaveInterface.test.js b/js/__tests__/SaveInterface.test.js
+index bb36ac2..b690254 100644
+--- a/js/__tests__/SaveInterface.test.js
++++ b/js/__tests__/SaveInterface.test.js
+@@ -3057,6 +3057,7 @@ describe("saveLilypond Methods", () => {
+     it.each([
+         ["song.ly", "song.pdf"],
+         ["lesson.v2.LY", "lesson.v2.pdf"],
++        [" song.ly ", "song.pdf"],
+         ["song.pdf", "song.pdf"]
+     ])("downloads the converted score %s as %s", (source, expected) => {
+         window.Converter.ly2pdf.mockImplementation((data, callback) => callback(true, dataurl));

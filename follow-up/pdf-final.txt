@@ -1,0 +1,4 @@
+Test Suites: 1 passed, 1 total
+Tests:       196 passed, 196 total
+Snapshots:   0 total
+Paths: "js/__tests__/SaveInterface.test.js".

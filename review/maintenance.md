@@ -10,7 +10,7 @@ There is a second risk: replacing CreateJS across a large, interactive workspace
 
 ## Technical approach
 
-1. **PR evidence.** Extend the existing manifest formatter, not a second bot. Keep the comparison algorithm unchanged. Start with a bounded summary of reasons and links to the run, with no automatic approval. Use the tested base SHA, distinguish missing evidence from a known failure and keep unknown reasons out of the summary text. Trial the output on saved, anonymized fixtures before asking to enable anything.
+1. **PR evidence.** Build on the existing comparison formatter and the reason-count prototype rather than creating a second bot. Keep the comparison algorithm unchanged. Start with a bounded summary of reasons and links to the run, with no automatic approval. Use the tested base SHA, distinguish missing evidence from a known failure and keep unknown reasons out of the summary text. Trial the output on saved, anonymized fixtures before asking to enable anything.
 2. **CreateJS migration.** Trace stage creation, containers, event listeners, redraw and teardown. Start with a read-only overlay in a disposable page. Compare native Canvas and the existing renderer for high-DPI scaling, coordinates, resize and disposal. If the experiment proves parity, propose a small adapter behind an opt-in switch. Do not change saved projects or replace the editor's whole stage.
 3. **Release checks.** Rehearse a release on a disposable branch. Document how to tie a candidate to its commit and test reports, identify a failed check, revert an optional change, and repeat the smoke test. No production release credentials are needed.
 
@@ -26,7 +26,7 @@ Weeks 1–12 total 150 hours. Week 6 ends with a midterm review. Bonding is for 
 |---|---:|---|
 | 1 | 12 | Record current review steps and select 12 fixture pairs with mentors. |
 | 2 | 13 | Document the expected verdict for each pair and reproduce ambiguous outputs. |
-| 3 | 12 | Implement a reason summary with fixed labels and bounded output. |
+| 3 | 12 | Review the prototype against the fixtures and bound the summary output. |
 | 4 | 13 | Test missing jobs, changed errors, skipped and duplicate tests, and stale baselines. |
 | 5 | 12 | Run a blind comparison of old and new reports with consenting reviewers. |
 | 6 | 13 | Revise the report, document limitations and prepare midterm evidence. |
@@ -47,7 +47,7 @@ When comparable runs are missing, return an explicit inconclusive result. If the
 
 ## Preparation and prior work
 
-The [CI experiment](https://github.com/shreyagour2105/musicblocks/commit/7a2664bc7a05eb59c8bad322c32e0cfb8b0c4668) is a fork-only proof of concept. It adds a reason breakdown and a test distinguishing missing job evidence from skipped tests. The focused suite passed 80 tests. The [storage exercise](https://github.com/shreyagour2105/musicblocks/commit/515a9afc1af5b37e317bb000c91496c49a9a6bda) illustrates an asynchronous callback after a project disappears. Neither is an accepted upstream contribution. See [review evidence](README.md).
+The [CI experiment](https://github.com/shreyagour2105/musicblocks/commit/7a2664bc7a05eb59c8bad322c32e0cfb8b0c4668) is an open [proof of concept](https://github.com/sugarlabs/musicblocks/pull/12299), not an accepted change. It adds a reason breakdown and a test distinguishing missing job evidence from skipped tests. The focused suite passed 80 tests. The [storage exercise](https://github.com/shreyagour2105/musicblocks/commit/515a9afc1af5b37e317bb000c91496c49a9a6bda) illustrates an asynchronous callback after a project disappears. A regression showed that the original guard alone could let a Git response recreate the deleted project. The [follow-up](https://github.com/shreyagour2105/musicblocks/commit/4b902fd1b875d5025bb798b3dfdb90ab24450297) tests the handler as well. Neither is an accepted upstream contribution. See [review evidence](../follow-up/README.md).
 
 ## Communication and mentor feedback
 

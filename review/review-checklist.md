@@ -1,6 +1,6 @@
 # Personal review before any upstream action
 
-**Suggested first review: Rhythm Ruler.** It has a small deterministic reproduction, and no server is required. These notes are not PRs, and no issue or mentor contact is claimed.
+**Suggested first review: Rhythm Ruler.** See the [updated review pack](../follow-up/README.md). It has a small deterministic reproduction, and no server is required. These notes are not PRs, and no issue or mentor contact is claimed.
 
 ## Rhythm Ruler
 
@@ -30,5 +30,5 @@ When a delayed rename or publication callback targets a deleted project, the old
 - [ ] Read the [contribution guide](https://github.com/sugarlabs/musicblocks/blob/master/CONTRIBUTING.md) and [current PR form](https://github.com/sugarlabs/musicblocks/blob/master/.github/pull_request_template.md). Search current discussions and PRs again. No directly matching open issue was found for the first two fixes in the targeted search. Use the template's no-issue explanation if appropriate; don't invent an issue number.
 - [ ] Independently inspect each diff, repeat the full repository checks, and complete the real editor checks above. Verify the existing sign-offs personally. The two review-only commits are unsigned. Do not sign anything you cannot certify.
 - [ ] Disclose AI use accurately. Codex assisted the two original fixes. ChatGPT helped with focused verification, the storage change, CI prototype, review notes and technical drafts. Review those descriptions before using them.
-- [ ] Pick one contribution for review. Keep the CI experiment separate unless a maintainer wants it. Do not send a batch of PRs.
+- [ ] Pick one contribution for review. Keep the CI experiment separate unless a maintainer wants it. Do not send a batch of PRs. The four open PRs are already under review; do not open duplicates.
 - [ ] After organization selection, discuss scope publicly, verify mentor fit, confirm availability and revise one proposal in your own words. Do not claim mentor feedback or upstream merges that did not occur.

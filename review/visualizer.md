@@ -47,7 +47,7 @@ If the playback path cannot identify one source reliably, show the nearest verif
 
 ## Preparation and prior work
 
-A [small independent model](visualizer/lanes.mjs) groups active events by voice. Its [five tests](visualizer/lanes.test.mjs) cover overlaps, boundaries, backwards seeking, empty input and invalid records. It does not yet connect to Music Blocks. The [Rhythm Ruler experiment](https://github.com/shreyagour2105/musicblocks/commit/ff9d51065fa9a3aa3958e6940be5d17df9723457) provides a concrete timing example, not an upstream merge.
+A [small independent model](visualizer/lanes.mjs) groups active events by voice. Its [five tests](visualizer/lanes.test.mjs) cover overlaps, boundaries, backwards seeking, empty input and invalid records. It does not yet connect to Music Blocks. The [Rhythm Ruler experiment](https://github.com/shreyagour2105/musicblocks/commit/ff9d51065fa9a3aa3958e6940be5d17df9723457) provides a concrete timing example, not an upstream merge. A [follow-up](https://github.com/shreyagour2105/musicblocks/commit/07ee5897c4e0719f6d89b58bdc4f5f6f82ff15f5) tests the risks of scaling a large count before division.
 
 ## Communication and mentor feedback
 
@@ -63,4 +63,4 @@ ChatGPT helped explore source files, implement a synthetic model, run tests and 
 
 ## References
 
-[2027 idea](https://github.com/sugarlabs/GSoC/blob/master/Ideas-2027.md#music-blocks-visualizer) · [Sugar Labs template](https://github.com/sugarlabs/GSoC/blob/master/Template.md) · [Google timeline](https://developers.google.com/open-source/gsoc/timeline) · [Review evidence](README.md)
+[2027 idea](https://github.com/sugarlabs/GSoC/blob/master/Ideas-2027.md#music-blocks-visualizer) · [Sugar Labs template](https://github.com/sugarlabs/GSoC/blob/master/Template.md) · [Google timeline](https://developers.google.com/open-source/gsoc/timeline) · [Review evidence](../follow-up/README.md)

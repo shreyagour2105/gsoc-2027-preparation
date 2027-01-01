@@ -1,0 +1,4 @@
+Test Suites: 1 passed, 1 total
+Tests:       80 passed, 80 total
+Snapshots:   0 total
+Paths: ".github/scripts/__tests__/pr-ci-comparison.test.js".
