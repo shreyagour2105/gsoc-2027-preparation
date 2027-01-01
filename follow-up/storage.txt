@@ -1,0 +1,4 @@
+Test Suites: 2 passed, 2 total
+Tests:       175 passed, 175 total
+Snapshots:   0 total
+Paths: "planet/js/__tests__/Planet.test.js", "planet/js/__tests__/ProjectStorage.test.js".

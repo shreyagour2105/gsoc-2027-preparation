@@ -1,0 +1,35 @@
+diff --git a/js/utils/__tests__/utils-logic.test.js b/js/utils/__tests__/utils-logic.test.js
+index f2ab4ea..41151b0 100644
+--- a/js/utils/__tests__/utils-logic.test.js
++++ b/js/utils/__tests__/utils-logic.test.js
+@@ -252,6 +252,16 @@ describe("Utility Logic Functions", () => {
+             expect(nearestBeat(50, 2000001)).toEqual([1000000, 2000001]);
+         });
+ 
++        it("keeps the grid endpoint when scaling exceeds the safe integer range", () => {
++            const beats = 6000000000000002;
++            expect(nearestBeat(100, beats)).toEqual([beats, beats]);
++        });
++
++        it("rounds an exact tie down when scaling exceeds the safe integer range", () => {
++            const beats = 6000000000000011;
++            expect(nearestBeat(50, beats)).toEqual([3000000000000005, beats]);
++        });
++
+         it("keeps the count when the beat product is an odd integer past 2^52", () => {
+             const beats = 4503599627370497;
+             expect(nearestBeat(100, beats)).toEqual([beats, beats]);
+diff --git a/js/utils/utils-logic.js b/js/utils/utils-logic.js
+index f037ed7..a8031fe 100644
+--- a/js/utils/utils-logic.js
++++ b/js/utils/utils-logic.js
+@@ -487,7 +487,8 @@ var nearestBeat = (d, b) => {
+     }
+     // Repeatedly adding 1 / b shifts halfway points on grids such as 25.
+     const scaled = d * b;
+-    const product = Number.isFinite(scaled) ? scaled / 100 : (d / 100) * b;
++    // Divide first if the intermediate product could lose integer precision.
++    const product = Math.abs(scaled) <= Number.MAX_SAFE_INTEGER ? scaled / 100 : (d / 100) * b;
+     if (!Number.isFinite(product) || product <= 0.5) {
+         return [0, b];
+     }
