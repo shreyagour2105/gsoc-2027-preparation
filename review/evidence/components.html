@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>Music Blocks component checks</title>
+<div data-row="0"><span id="tap"></span></div><pre id="result">RUNNING</pre>
+<script>
+const _=s=>s, TITLESTRING='Music Blocks', GUIDEURL='https://musicblocks.sugarlabs.org/';
+window.jQuery=()=>({on(){}});
+</script>
+<script src="js/utils/utils-logic.js"></script>
+<script src="js/widgets/RhythmRulerEditing.js"></script>
+<script src="js/SaveInterface.js"></script>
+<script>
+const out=document.getElementById('result');
+const checks=[];
+const check=(key,actual,expected)=>checks.push([key,actual,expected,actual===expected]);
+try {
+    const cell=document.getElementById('tap');
+    cell.cellIndex=0;
+    for (const t of [4999,5000,5001]) {
+        const ruler=new RhythmRulerEditing();
+        let values=[];
+        Object.assign(ruler,{Rulers:[[[1]]],_tapCell:cell,_tapTimes:[0,t],_tapEndTime:10000,
+            _bpmFactor:10000,_getDissectNumber:()=>5,_setButtonIcon(){},__divideFromList(c,v){values=v;}});
+        ruler.__endTapping({currentTarget:cell});
+        check('grid-25 '+t,values.map(x=>Math.round(25/x)).join(','),t===5001?'13,12':'12,13');
+    }
+    const activity={errorMsg(){throw new Error('unexpected conversion error')}};
+    activity.save=new SaveInterface(activity);
+    window.Converter={ly2pdf:(src,done)=>done(true,'data:application/pdf;base64,JVBERi0=')};
+    for(const [source,expected] of [['song.ly','song.pdf'],['lesson.v2.LY','lesson.v2.pdf'],['song.pdf','song.pdf'],['  demo.ly  ','demo.pdf'],['lyric.ly.notes','lyric.ly.notes.pdf']]){
+        let actual='missing';
+        const observe=e=>{if(e.target.tagName==='A'){actual=e.target.download;e.preventDefault();}};
+        document.addEventListener('click',observe);
+        activity.save.afterSaveLilypondPDF('synthetic fixture',source);
+        document.removeEventListener('click',observe);
+        check('download '+source,actual,expected);
+    }
+    out.textContent=JSON.stringify(checks);
+} catch(err){out.textContent='ERROR: '+err.stack;}
+</script>
